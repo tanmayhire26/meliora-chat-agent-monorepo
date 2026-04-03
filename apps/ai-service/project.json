@@ -1,0 +1,33 @@
+{
+  "name": "ai-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/ai-service/src",
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "source .venv/bin/activate && uvicorn src.main:app --reload --port 8000",
+        "cwd": "apps/ai-service"
+      }
+    },
+    "install": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "python -m venv .venv",
+          "source .venv/bin/activate && pip install -r requirements.txt"
+        ],
+        "cwd": "apps/ai-service",
+        "parallel": false
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pytest tests/",
+        "cwd": "apps/ai-service"
+      }
+    }
+  }
+}
